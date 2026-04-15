@@ -20,7 +20,7 @@ public class GUI extends JFrame {
             System.exit(0);
         }
 
-        setTitle("Artwork Inventory Manager 3000");
+        setTitle("Artwork Inventory Manager");
         setSize(800, 500);
         setLayout(new BorderLayout());
 
@@ -71,18 +71,14 @@ public class GUI extends JFrame {
         exportBtn.setPreferredSize(new Dimension(90, 22));
         importBtn.setPreferredSize(new Dimension(90, 22));
 
-        // ===== STATUS BOTTOM (НЕ ТРОГАЕМ ЛОГИКУ) =====
         bottomStatus = new JLabel("Ready", JLabel.CENTER);
 
-        // ===== ROLE =====
         if (user.getRole().equals("USER")) {
             add.setEnabled(false);
             delete.setEnabled(false);
             update.setEnabled(false);
             importBtn.setEnabled(false);
         }
-
-        // ===== ACTIONS =====
 
         add.addActionListener(e -> {
             try {
@@ -157,7 +153,6 @@ public class GUI extends JFrame {
             bottomStatus.setText("Imported");
         });
 
-        // ===== FORM =====
         JPanel form = new JPanel(new GridLayout(6, 2, 3, 3));
         form.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -168,24 +163,20 @@ public class GUI extends JFrame {
         form.add(new JLabel("Location:")); form.add(location);
         form.add(new JLabel("Type:")); form.add(typeBox);
 
-        // ===== BUTTON PANEL =====
         JPanel buttons = new JPanel(new GridLayout(4, 1, 5, 5));
         buttons.add(add);
         buttons.add(view);
         buttons.add(update);
         buttons.add(delete);
 
-        // ===== FILE PANEL =====
         JPanel file = new JPanel();
         file.add(exportBtn);
         file.add(importBtn);
 
-        // ===== BOTTOM =====
         JPanel bottom = new JPanel(new BorderLayout());
         bottom.add(file, BorderLayout.NORTH);
         bottom.add(bottomStatus, BorderLayout.SOUTH);
 
-        // ===== ADD =====
         add(top, BorderLayout.NORTH);
         add(form, BorderLayout.WEST);
         add(scroll, BorderLayout.CENTER);
